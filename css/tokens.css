@@ -1,0 +1,166 @@
+/* ==========================================================================
+   Bosch Bildung – Design Tokens
+   Ebene 1: Primitives (Rohwerte, nie direkt in Komponenten verwenden)
+   Ebene 2: Semantic (Bedeutung, verweist immer auf ein Primitive)
+   Typo, Abstände, Maße: Figma-Collection „Responsive“ (Modes Desktop/Mobile).
+   Im Code fließend per clamp() zwischen 380px (Mobile) und 1440px (Desktop) –
+   für WordPress theme.json: fontSizes/spacingSizes mit fluid min = Mobile, max = Desktop.
+   Spiegelt die Figma-Variablen 1:1 (Collections „Primitives“, „Color“, „Responsive“).
+   ========================================================================== */
+:root {
+  /* --- PRIMITIVES: Farbe ------------------------------------------------- */
+
+  /* Weiß */
+  --white: #FFFFFF;
+
+  /* Red – Markenrot #C31E3E = 500 */
+  --red-50:  #FCF4F5;
+  --red-100: #F8E4E8;
+  --red-200: #F0C6CE;
+  --red-300: #E18F9F;
+  --red-400: #D2566F;
+  --red-500: #C31E3E;
+  --red-600: #A01933;
+  --red-700: #7D1428;
+  --red-800: #5E0F1E;
+  --red-900: #3F0A14;
+  --red-950: #24060C;
+
+  /* Gray – warmes Grau, Kachelgrau #EBECE7 = 100 */
+  --gray-50:  #F7F7F5;
+  --gray-100: #EBECE7;
+  --gray-200: #DADBD5;
+  --gray-300: #C4C5BF;
+  --gray-400: #A2A39D;
+  --gray-500: #82837E;
+  --gray-600: #6B6C67;
+  --gray-700: #585856;
+  --gray-800: #3E3E3C;
+  --gray-900: #282826;
+  --gray-950: #1A1A19;
+
+  /* Black – neutrales Schwarz, Schriftfarbe #121210 = 900 */
+  --black-50:  #F2F2F2;
+  --black-100: #E5E5E5;
+  --black-200: #CCCCCC;
+  --black-300: #B3B3B3;
+  --black-400: #8C8C8C;
+  --black-500: #666666;
+  --black-600: #4D4D4D;
+  --black-700: #333333;
+  --black-800: #222222;
+  --black-900: #121210;
+  --black-950: #0C0C0C;
+
+  /* Hilfswerte */
+  --white-a8:  rgba(255,255,255,.08);
+  --white-a14: rgba(255,255,255,.14);
+  --white-a18: rgba(255,255,255,.18);
+  --white-a30: rgba(255,255,255,.30);
+  --white-a82: rgba(255,255,255,.82);
+  --green-500: #2F9E5B; /* nur Statuspunkt „erreichbar“ */
+
+  /* --- SEMANTIC: Farbe --------------------------------------------------- */
+
+  /* Hintergrund */
+  --color-bg-page:           var(--white);
+  --color-bg-default:        var(--white);
+  --color-bg-surface:        var(--gray-50);
+  --color-bg-subtle:         var(--gray-100);
+  --color-bg-disabled:       var(--gray-200);
+  --color-bg-inverse:        var(--black-900);
+  --color-bg-inverse-strong: var(--black-950);
+  --color-bg-brand:          var(--red-500);
+  --color-bg-brand-subtle:   var(--red-100);
+
+  /* Text */
+  --color-text-primary:           var(--black-900);
+  --color-text-secondary:         var(--gray-700);
+  --color-text-tertiary:          var(--gray-600);
+  --color-text-disabled:          var(--gray-400);
+  --color-text-muted-highlight:   var(--gray-300); /* graues Hervorhebungswort in Headlines */
+  --color-text-brand:             var(--red-500);
+  --color-text-brand-strong:      var(--red-700);
+  --color-text-inverse:           var(--white);
+  --color-text-inverse-secondary: var(--gray-300);
+  --color-text-on-brand:          var(--white);
+  --color-text-on-brand-secondary: var(--white-a82);
+
+  /* Rahmen & Linien */
+  --color-border-default:  var(--black-900);
+  --color-border-subtle:   var(--gray-200);
+  --color-border-input:    var(--gray-300);
+  --color-border-inverse:  var(--white-a14);
+  --color-border-on-brand: var(--white-a30);
+  --color-border-focus:    var(--red-200);
+
+  /* Aktionen */
+  --color-action-primary:         var(--red-500);
+  --color-action-primary-hover:   var(--red-600);
+  --color-action-primary-pressed: var(--red-700);
+  --color-action-secondary:       var(--black-900);
+  --color-action-secondary-hover: var(--black-700);
+  --color-action-disabled:        var(--gray-200);
+  --color-action-on-primary:      var(--white);
+
+  /* Feedback */
+  --color-feedback-error:    var(--red-600);
+  --color-feedback-error-bg: var(--red-50);
+  --color-feedback-success:  var(--green-500);
+
+  /* Overlays */
+  --color-overlay-white-8:  var(--white-a8);
+  --color-overlay-white-18: var(--white-a18);
+  --color-text-inverse-ghost: var(--white-a8);
+
+  /* Ergänzt aus Figma (Color-Collection) */
+  --color-text-inverse-tertiary:        var(--black-400);
+  --color-text-muted-highlight-inverse: var(--black-500);
+  --color-action-tertiary:              var(--white);
+
+  /* --- TYPE: Responsive-Variablen type/* (Figma Mobile 380 → Desktop 1440, fließend) */
+  --fs-display-xxl: clamp(6rem, 4.0283rem + 8.3019vw, 11.5rem); /* 96 → 184 */
+  --fs-display-xl: clamp(3.5rem, 1.5283rem + 8.3019vw, 9rem); /* 56 → 144 */
+  --fs-display-l: clamp(3rem, 1.5660rem + 6.0377vw, 7rem); /* 48 → 112 */
+  --fs-display-m: clamp(2rem, 0.9245rem + 4.5283vw, 5rem); /* 32 → 80 */
+  --fs-display-s: clamp(1.625rem, 0.9528rem + 2.8302vw, 3.5rem); /* 26 → 56 */
+  --fs-display-wordmark: clamp(3.5rem, 0.6321rem + 12.0755vw, 11.5rem); /* 56 → 184 */
+  --fs-heading-xl: clamp(2rem, 1.6415rem + 1.5094vw, 3rem); /* 32 → 48 */
+  --fs-heading-l: clamp(1.625rem, 1.4009rem + 0.9434vw, 2.25rem); /* 26 → 36 */
+  --fs-heading-m: clamp(1.375rem, 1.2406rem + 0.5660vw, 1.75rem); /* 22 → 28 */
+  --fs-heading-s: clamp(1.125rem, 1.0354rem + 0.3774vw, 1.375rem); /* 18 → 22 */
+  --fs-body-l: clamp(1.125rem, 1.0802rem + 0.1887vw, 1.25rem); /* 18 → 20 */
+  --fs-body-m: clamp(1rem, 0.9776rem + 0.0943vw, 1.0625rem); /* 16 → 17 */
+  --fs-body-s: 0.9375rem; /* 15 → 15 */
+  --fs-body-xs: 0.8125rem; /* 13 → 13 */
+  --fs-body-label: 0.875rem; /* 14 → 14 */
+
+  /* Schreibweise: Versalien nur für kurze Kapitel-Titel (Display M und größer).
+     Längere Titel (Display S, alle Headings) in normaler Schreibung – besser lesbar. */
+  --text-case-display: uppercase;
+  --text-case-heading: none;
+  --fs-body-button: 0.9375rem; /* 15 → 15 */
+
+  /* --- SPACE: T-Shirt-Skala space/* (Abstand, Innenabstand, Lücke – egal wofür) */
+  --space-3xs: 0.125rem; /* 2 → 2 */
+  --space-2xs: 0.25rem; /* 4 → 4 */
+  --space-xs: 0.5rem; /* 8 → 8 */
+  --space-s: 0.75rem; /* 12 → 12 */
+  --space-m: 1rem; /* 16 → 16 */
+  --space-l: clamp(1rem, 0.8208rem + 0.7547vw, 1.5rem); /* 16 → 24 */
+  --space-xl: clamp(1.5rem, 1.3208rem + 0.7547vw, 2rem); /* 24 → 32 */
+  --space-2xl: clamp(2rem, 1.6415rem + 1.5094vw, 3rem); /* 32 → 48 */
+  --space-3xl: clamp(3rem, 2.6415rem + 1.5094vw, 4rem); /* 48 → 64 */
+  --space-4xl: clamp(3rem, 1.9245rem + 4.5283vw, 6rem); /* 48 → 96 */
+  --space-5xl: clamp(3.5rem, 1.8868rem + 6.7925vw, 8rem); /* 56 → 128 */
+  --space-page: clamp(1.25rem, -0.0943rem + 5.6604vw, 5rem); /* 20 → 80 */
+
+  /* --- SIZE: feste Maße size/* */
+  --size-header-height: clamp(4rem, 3.7311rem + 1.1321vw, 4.75rem); /* 64 → 76 */
+  --size-tile-height: clamp(12.5rem, 10.2594rem + 9.4340vw, 18.75rem); /* 200 → 300 */
+  --size-stamp: clamp(6.5rem, 4.7075rem + 7.5472vw, 11.5rem); /* 104 → 184 */
+
+  /* --- FONT ------------------------------------------------------------- */
+  --font-sans: "Inter Tight", "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --container: 80rem; /* 1280px Inhaltsbreite, wie Figma Desktop 1440 − 2 × page */
+}
