@@ -149,27 +149,6 @@
     });
   }
 
-  /* 6. Karte: Google Maps erst nach Klick laden (DSGVO), Zustimmung wird gemerkt */
-  document.querySelectorAll("[data-map]").forEach(function (map) {
-    function load() {
-      if (map.classList.contains("is-live")) return;
-      var f = document.createElement("iframe");
-      f.src = map.getAttribute("data-src");
-      f.title = "Google Maps: Glasower Str. 44, 12051 Berlin";
-      f.loading = "lazy";
-      f.referrerPolicy = "no-referrer-when-downgrade";
-      f.allowFullscreen = true;
-      map.insertBefore(f, map.firstChild);
-      map.classList.add("is-live");
-    }
-    var btn = map.querySelector("[data-map-load]");
-    if (btn) btn.addEventListener("click", function () {
-      try { localStorage.setItem("bb-maps", "1"); } catch (e) {}
-      load();
-    });
-    try { if (localStorage.getItem("bb-maps") === "1") load(); } catch (e) {}
-  });
-
   /* 3. Karussell ---------------------------------------------------------------- */
   document.querySelectorAll("[data-carousel]").forEach(function (root) {
     var track = root.querySelector(".carousel__track");
