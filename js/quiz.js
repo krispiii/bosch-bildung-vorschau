@@ -79,7 +79,7 @@
       q.querySelectorAll(".quiz__opt").forEach(function (b) {
         b.disabled = true;
         var tag = b.querySelector("[data-tag]");
-        if (b === btn) { b.classList.add("is-chosen", ok ? "is-right" : "is-wrong"); tag.textContent = ok ? "Ihre Antwort · richtig" : "Ihre Antwort"; b.setAttribute("aria-pressed", "true"); }
+        if (b === btn) { b.classList.add("is-chosen", ok ? "is-right" : "is-wrong"); tag.textContent = ok ? "Ihre Antwort: richtig" : "Ihre Antwort"; b.setAttribute("aria-pressed", "true"); }
         else if (b.dataset.opt === right) { b.classList.add("is-solution"); tag.textContent = "Richtig wäre"; }
         else b.classList.add("is-dim");
       });

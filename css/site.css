@@ -126,12 +126,16 @@ button { cursor: pointer; }
   .logo img { height: 44px; }
   .nav { display: none; }
   .menu-toggle { display: inline-flex; }
-  .mobile-menu.is-open { display: block; position: absolute; inset: 100% 0 auto; height: calc(100dvh - var(--size-header-height)); overflow: auto; background: var(--color-bg-page); border-top: 1px solid var(--color-border-default); padding-block: var(--space-l) var(--space-3xl); }
+  .mobile-menu.is-open { display: block; position: absolute; inset: 100% 0 auto; height: calc(100dvh - var(--size-header-height)); overflow: auto; background: var(--color-bg-page); border-top: 1px solid var(--color-border-default); padding-block: var(--space-l) calc(var(--space-l) + env(safe-area-inset-bottom)); }
+  /* Seiten oben, Buttons und Kontakt unten am Bildschirmrand */
+  .mobile-menu.is-open > .wrap { min-height: 100%; display: flex; flex-direction: column; }
   .mobile-menu nav { display: flex; flex-direction: column; border-top: 1px solid var(--color-border-default); }
   .mobile-menu nav a { display: flex; justify-content: space-between; align-items: center; padding-block: var(--space-m); border-bottom: 1px solid var(--color-border-default); text-decoration: none; }
   .mobile-menu nav a[aria-current="page"] { color: var(--color-text-brand); }
-  .mobile-menu__actions { display: grid; gap: var(--space-xs); margin-top: var(--space-l); }
-  .mobile-menu__contact { display: grid; gap: var(--space-xs); margin-top: var(--space-l); }
+  .mobile-menu__actions { display: grid; gap: var(--space-xs); margin-top: auto; padding-top: var(--space-xl); }
+  .mobile-menu__contact { display: grid; gap: var(--space-s); margin-top: var(--space-l); font-size: var(--fs-body-l); line-height: 1.4; } /* 18 px */
+  .mobile-menu__contact .status { align-items: flex-start; }
+  .mobile-menu__contact .status__dot { margin-top: .5em; }
 }
 
 /* Erreichbarkeits-Status (main.js setzt .is-open) */
