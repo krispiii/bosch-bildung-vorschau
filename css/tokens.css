@@ -58,6 +58,7 @@
   --white-a18: rgba(255,255,255,.18);
   --white-a30: rgba(255,255,255,.30);
   --white-a82: rgba(255,255,255,.82);
+  --white-a90: rgba(255,255,255,.90); /* Fließtext auf Rot: .82 ergibt nur 4,3:1, .90 ergibt 5:1 (WCAG AA) */
   --green-500: #2F9E5B; /* nur Statuspunkt „erreichbar“ */
 
   /* --- SEMANTIC: Farbe --------------------------------------------------- */
@@ -78,13 +79,13 @@
   --color-text-secondary:         var(--gray-700);
   --color-text-tertiary:          var(--gray-600);
   --color-text-disabled:          var(--gray-400);
-  --color-text-muted-highlight:   var(--gray-300); /* graues Hervorhebungswort in Headlines */
+  --color-text-muted-highlight:   var(--gray-500); /* graues Hervorhebungswort in Headlines; gray-300 lag bei 1,7:1, gray-500 erfüllt AA (min. 3,2:1 auf Grau-100) */
   --color-text-brand:             var(--red-500);
   --color-text-brand-strong:      var(--red-700);
   --color-text-inverse:           var(--white);
   --color-text-inverse-secondary: var(--gray-300);
   --color-text-on-brand:          var(--white);
-  --color-text-on-brand-secondary: var(--white-a82);
+  --color-text-on-brand-secondary: var(--white-a90);
 
   /* Rahmen & Linien */
   --color-border-default:  var(--black-900);
@@ -92,7 +93,7 @@
   --color-border-input:    var(--gray-300);
   --color-border-inverse:  var(--white-a14);
   --color-border-on-brand: var(--white-a30);
-  --color-border-focus:    var(--red-200);
+  --color-border-focus:    var(--black-900); /* + weißer Innenring in site.css: sichtbar auf Hell, Dunkel und Rot */
 
   /* Aktionen */
   --color-action-primary:         var(--red-500);

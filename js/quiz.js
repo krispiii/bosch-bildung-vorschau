@@ -21,7 +21,6 @@
     var track = Array.prototype.slice.call(quiz.querySelectorAll("[data-quiz-track] li"));
     var next = quiz.querySelector("[data-quiz-next]");
     var nav = quiz.querySelector("[data-quiz-nav]");
-    var hint = quiz.querySelector("[data-quiz-hint]");
     var intro = quiz.querySelector("[data-quiz-intro]");
     var noteHome = quiz.querySelector("[data-note-home]");
     var asideResult = quiz.querySelector("[data-quiz-aside-result]");
@@ -68,7 +67,6 @@
       intro.hidden = false;
       next.disabled = true;
       next.textContent = i === qs.length - 1 ? "Ergebnis zeigen" : "Weiter";
-      hint.textContent = "Tipp: Tasten A, B, C wählen die 1., 2., 3. Antwort";
       paintTrack();
     }
 
@@ -90,7 +88,6 @@
       placeNote();
       paintTrack();
       next.disabled = false;
-      hint.textContent = "Weiter mit Enter";
       next.focus({ preventScroll: true });
     }
 
