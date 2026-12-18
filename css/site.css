@@ -588,21 +588,13 @@ button { cursor: pointer; }
 .route li.is-you { border: 2px solid var(--color-background-brand); }
 .route .photo { aspect-ratio: 246 / 328; }
 .route .photo img { filter: grayscale(1); }
-/* Schritt 01: Porträts von Olaf und Ute. Desktop nebeneinander (volle Kartenhöhe, die „01“ liegt auf Olafs Jackett),
-   mobil ist das Foto fast quadratisch, dort übereinander. */
-.photo--duo picture { position: absolute; overflow: hidden; }
-.photo--duo picture img { width: 100%; height: 100%; object-fit: cover; }
-.photo--duo .duo__olaf { inset: 0 calc(50% + 1px) 0 0; }
-.photo--duo .duo__ute { inset: 0 0 0 calc(50% + 1px); }
-.duo__olaf img { object-position: 47% 30%; }
-.duo__ute img { object-position: 45% 30%; }
-@media (max-width: 959px) {
-  .photo--duo .duo__olaf { inset: 0 0 calc(50% + 1px) 0; }
-  .photo--duo .duo__ute { inset: calc(50% + 1px) 0 0 0; }
-  .duo__olaf img { object-position: 50% 25%; }
-  .duo__ute img { object-position: 50% 35%; }
-}
-.route__n { position: absolute; left: 0; bottom: 0; background: var(--color-background-page); padding: var(--space-xs) var(--space-s) var(--space-2xs); }
+/* Schritt 01: Olaf (oben) und Ute (unten), auf allen Größen übereinander. Die Bilder sind aus den Originalen
+   zugeschnitten: gleiche Kopfgröße und Augenlinie, Augen und Mund im Bild. Die kleine „01“ liegt unten links am Rand. */
+.photo--duo picture { position: absolute; left: 0; right: 0; overflow: hidden; }
+.photo--duo picture img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+.photo--duo .duo__olaf { top: 0; bottom: calc(50% + 1px); }
+.photo--duo .duo__ute { top: calc(50% + 1px); bottom: 0; }
+.route__n { position: absolute; left: 0; bottom: 0; background: var(--color-background-page); padding: var(--space-2xs) var(--space-xs) 0; font-size: var(--fs-heading-m); line-height: 1.1; } /* klein, damit die Nummer kein Gesicht verdeckt */
 .is-you .route__n { background: var(--color-background-brand); color: var(--color-on-color-inverse); }
 .route__body { padding: var(--space-m) var(--space-m) var(--space-l); display: flex; flex-direction: column; gap: var(--space-xs); }
 .route__who { display: flex; align-items: center; gap: var(--space-xs); color: var(--color-foreground-secondary); }
@@ -615,7 +607,11 @@ button { cursor: pointer; }
   .route { grid-template-columns: 1fr; }
   .route li { flex-direction: row; }
   .route .photo { width: 75px; flex: none; aspect-ratio: auto; }
-  .route__n { font-size: var(--fs-heading-m); padding: var(--space-2xs) var(--space-xs) 0; }
+  /* Mobil ist das Foto nur 75 px breit: Nummer als eigener Streifen unter dem Foto, damit sie kein Gesicht verdeckt */
+  .route .photo > img { height: calc(100% - 28px); }
+  .photo--duo .duo__olaf { bottom: calc(50% + 15px); }
+  .photo--duo .duo__ute { top: calc(50% - 13px); bottom: 28px; }
+  .route__n { right: 0; height: 28px; padding: 0; font-size: var(--fs-body-m); font-weight: 600; line-height: 28px; text-align: center; }
   .route__body { padding: var(--space-s) var(--space-m) var(--space-m); }
 }
 
@@ -978,7 +974,7 @@ img.img-red { filter: none !important; }
 .team-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-s); }
 .member { display: flex; flex-direction: column; background: var(--color-background-page); }
 .member__photo { aspect-ratio: 4 / 3; }
-.member__photo img { object-position: 50% 28%; } /* Porträts: ganzer Kopf im Querformat */
+.member__photo img { object-position: 50% 30%; } /* Porträts im Querformat; Feinabstimmung pro Foto per style in ueber-uns.html */
 .member .photo > img { filter: none; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
 .member:hover .photo > img { transform: scale(1.03); }
 .member__body { flex: 1; display: flex; flex-direction: column; gap: var(--space-2xs); padding: var(--space-m) var(--space-m) var(--space-l); }
@@ -1168,3 +1164,6 @@ img.img-red { filter: none !important; }
 .legal__text h2 { margin-top: var(--space-l); }
 .legal__text p { color: var(--color-foreground-secondary); }
 .legal__text a { text-decoration: underline; text-underline-offset: 3px; }
+.legal__text h3 { margin-top: var(--space-s); }
+.legal__text ul { list-style: disc; padding-left: 1.25em; color: var(--color-foreground-secondary); display: flex; flex-direction: column; gap: var(--space-2xs); }
+.legal__text a { overflow-wrap: anywhere; }
