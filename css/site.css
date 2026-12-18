@@ -110,7 +110,7 @@ button { cursor: pointer; }
 /* Kontaktleiste über dem Header (Desktop) – klebt oben, der Header direkt darunter */
 :root { --size-topbar-height: 40px; --hero-screen: calc(100svh - var(--size-topbar-height) - var(--size-header-height) - 1px); /* -1px: Header-Linie */ }
 @media (max-width: 959px) { :root { --size-topbar-height: 0px; } }
-.topbar { position: sticky; top: 0; z-index: 51; background: var(--color-background-subtle); color: var(--color-foreground-primary); } /* hellgrau #EBECE7, Text #121210 (16:1) */
+.topbar { position: sticky; top: 0; z-index: 51; background: var(--color-background-muted); color: var(--color-foreground-primary); } /* grau #DADBD5, Text #121210 (13:1) */
 .topbar__inner { height: var(--size-topbar-height); display: flex; align-items: center; justify-content: space-between; gap: var(--space-l); }
 .topbar__links { display: flex; align-items: center; gap: var(--space-l); }
 .topbar__links a { display: inline-flex; align-items: center; gap: var(--space-xs); color: inherit; text-decoration: none; font-size: var(--fs-body-s); font-weight: 500; line-height: 1.4; white-space: nowrap; }

@@ -126,6 +126,7 @@
   --color-background-surface:        var(--gray-50);
   --color-background-subtle:         var(--gray-100);
   --color-background-subtle-hover:   var(--gray-200);
+  --color-background-muted:          var(--gray-200); /* Topbar: grau, klar vom Weiß des Headers abgesetzt */
   --color-background-disabled:       var(--gray-200);
   --color-background-inverse:        var(--black-900);
   --color-background-inverse-strong: var(--black-900);

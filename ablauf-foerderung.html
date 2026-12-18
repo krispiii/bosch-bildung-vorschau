@@ -1,82 +1,290 @@
 <!doctype html>
 <html lang="de">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Bosch Bildung – Vorschau</title>
-<style>
-  @font-face{font-family:"Inter Tight";font-weight:100 900;font-display:swap;src:url("fonts/inter-tight-latin.woff2") format("woff2")}
-  .gate-screen *{box-sizing:border-box}
-  /* Nur eigene Klassen – nichts an html/body, damit beim Austausch kein Layout hängen bleibt */
-  .gate-screen{position:fixed;inset:0;overflow:auto;display:grid;place-items:center;padding:20px;background:#EBECE7;font-family:"Inter Tight",system-ui,sans-serif;color:#121210}
-  .gate-screen.is-auto{background:#fff}
-  .gate-screen.is-auto .gate{visibility:hidden}
-  .gate{width:100%;max-width:420px;background:#fff;padding:40px 32px;display:flex;flex-direction:column;gap:24px}
-  .gate img{width:120px;height:auto}
-  .gate h1{margin:0;font-size:36px;line-height:.9;letter-spacing:-.05em;font-weight:600;text-transform:uppercase}
-  .gate h1 span{display:block;color:#C41E3A}
-  .gate p{margin:0;font-size:15px;line-height:1.45;color:#585856}
-  .gate form{display:flex;flex-direction:column;gap:16px}
-  .gate label.l{font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
-  .gate .f{display:flex;flex-direction:column;gap:8px}
-  .gate input[type=password]{height:48px;padding:0 12px;border:1px solid #121210;border-radius:0;font:inherit;font-size:16px}
-  .gate input[type=password]:focus{outline:none;box-shadow:0 0 0 3px #7aa7ff}
-  .gate .r{display:flex;gap:10px;align-items:center;font-size:15px;cursor:pointer}
-  .gate .r input{width:20px;height:20px;accent-color:#121210;margin:0}
-  .gate button{height:52px;border:0;background:#C41E3A;color:#fff;font:inherit;font-size:15px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
-  .gate button:hover{background:#a3172f}
-  .gate button:disabled{opacity:.6;cursor:wait}
-  .gate .err{color:#C41E3A;font-size:14px;min-height:1em}
-</style>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ablauf &amp; Förderung mit Bildungsgutschein – Bosch Bildung Berlin</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="img/favicon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <meta name="description" content="So kommen Sie mit Bildungsgutschein zum Kurs: Ihr Teil ist klein, den Rest erledigen wir mit Ihnen. Kurs und Prüfung bezahlt, ALG oder Bürgergeld läuft weiter.">
+  <link rel="preload" href="fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-<div class="gate-screen is-auto" id="gs">
-<main class="gate">
-  <img src="img/logo-bosch-bildung.png" alt="Bosch Bildung">
-  <h1>Website-<span>Vorschau</span></h1>
-  <p>Diese Vorschau ist passwortgeschützt. Bitte geben Sie das Passwort ein, das Sie von uns erhalten haben.</p>
-  <form id="f">
-    <div class="f"><label class="l" for="pw">Passwort</label><input id="pw" type="password" autocomplete="current-password" required></div>
-    <label class="r"><input id="rm" type="checkbox" checked> Angemeldet bleiben</label>
-    <button id="b" type="submit">Öffnen</button>
-    <p class="err" id="e" role="alert"></p>
-  </form>
-</main>
-</div>
-<script>
-(function(){
-  var P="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", IV="a8qj6rhU73GRAVsO", SALT="zNrWZZ33rDUbtdYbynS3Sw==", IT=310000, K="bb-preview-key";
-  function u8(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
-  function show(html){
-    // Erst ersetzen, wenn die Passwort-Seite fertig geladen ist – sonst wird der Inhalt
-    // in die laufende Seite geschrieben und deren Layout (zentriert, Grid) bleibt aktiv.
-    if(document.readyState!=="complete"){window.addEventListener("load",function(){show(html)},{once:true});return}
-    document.open();document.write(html);document.close();
-    if(location.hash){setTimeout(function(){var t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView()},50)}
-  }
-  function open(raw){
-    return crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"])
-      .then(function(k){return crypto.subtle.decrypt({name:"AES-GCM",iv:u8(IV)},k,u8(P))})
-      .then(function(b){return new TextDecoder().decode(b)});
-  }
-  function stored(){try{return localStorage.getItem(K)||sessionStorage.getItem(K)}catch(e){return null}}
-  var s=stored();
-  if(s){open(u8(s)).then(show,function(){try{localStorage.removeItem(K);sessionStorage.removeItem(K)}catch(e){}document.getElementById("gs").classList.remove("is-auto")})}
-  else document.getElementById("gs").classList.remove("is-auto");
-  document.getElementById("f").addEventListener("submit",function(ev){
-    ev.preventDefault();
-    var b=document.getElementById("b"),e=document.getElementById("e");b.disabled=true;e.textContent="";
-    crypto.subtle.importKey("raw",new TextEncoder().encode(document.getElementById("pw").value),"PBKDF2",false,["deriveBits"])
-      .then(function(base){return crypto.subtle.deriveBits({name:"PBKDF2",salt:u8(SALT),iterations:IT,hash:"SHA-256"},base,256)})
-      .then(function(raw){return open(raw).then(function(html){
-        var k=btoa(String.fromCharCode.apply(null,new Uint8Array(raw)));
-        try{(document.getElementById("rm").checked?localStorage:sessionStorage).setItem(K,k)}catch(x){}
-        show(html);
-      })})
-      .catch(function(){b.disabled=false;e.textContent="Falsches Passwort. Bitte erneut versuchen.";document.getElementById("pw").select()});
-  });
-})();
-</script>
+  <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+  <!-- Kontaktleiste über dem Header (nur Desktop, Figma „Mobile Bar“ Variant2) -->
+  <div class="topbar">
+    <div class="wrap topbar__inner">
+      <nav class="topbar__links" aria-label="Schnellkontakt">
+        <a href="tel:+493061128919"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>030 611 289 19</a>
+        <a href="https://wa.me/493061128919?text=Hallo%20Bosch%20Bildung%2C%20ich%20habe%20eine%20Frage." data-wa><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>WhatsApp</a>
+        <a href="mailto:olafbosch@boschbildung.de" data-mail><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>olafbosch@boschbildung.de</a>
+      </nav>
+      <a class="btn btn--red topbar__cta" href="kontakt.html#anfrage">Anfragen</a>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="wrap header__inner">
+      <a class="logo" href="index.html"><img src="img/logo-bosch-bildung.png" alt="Bosch Bildung Beratung – zur Startseite" width="545" height="392"></a>
+      <a class="kurse-hint label" href="index.html#kurse"><span class="kurse-hint__long">Unsere Kurse</span><span class="kurse-hint__short">Kurse</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></a>
+      <nav class="nav" aria-label="Hauptnavigation">
+        <a href="sachkunde.html">Sachkunde § 34a</a>
+        <a href="ablauf-foerderung.html" aria-current="page">Ablauf &amp; Förderung</a>
+        <a href="leitfaden.html">Leitfaden</a>
+        <a href="fragen.html">Fragen</a>
+        <a href="ueber-uns.html">Über uns</a>
+      </nav>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Menü öffnen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16"/><path d="M4 18h16"/><path d="M4 6h16"/></svg></button>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <div class="wrap">
+        <nav aria-label="Mobile Navigation">
+          <a href="sachkunde.html">Sachkunde § 34a <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          <a href="ablauf-foerderung.html" aria-current="page">Ablauf &amp; Förderung <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          <a href="leitfaden.html">Leitfaden <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          <a href="fragen.html">Fragen <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          <a href="ueber-uns.html">Über uns <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        </nav>
+        <div class="mobile-menu__actions">
+          <a class="btn btn--red btn--block" href="kontakt.html#anfrage">Beratung anfragen</a>
+          <a class="btn btn--black btn--block" href="tel:+493061128919">030 611 289 19 anrufen</a>
+        </div>
+        <div class="mobile-menu__contact body-s">
+          <span class="status" data-status><span class="status__dot"></span><span>Telefon Mo–Fr 8:00–13:00<br><span data-status-text>erreichbar</span></span></span>
+          <a href="mailto:olafbosch@boschbildung.de">olafbosch@boschbildung.de</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="inhalt">
+
+    <!-- 1. HERO (Figma 138:2970) -->
+    <section class="split split--red split--rev">
+      <div class="split__copy">
+        <div class="split__text">
+          <h1 class="split__title display-m"><span>Papierkram?</span> <span class="muted">Machen wir.</span></h1>
+          <p class="split__lead body-s">Mit Bildungsgutschein zahlt das Amt Ihren Kurs. Wir begleiten Sie vom ersten Anruf bis zum Kursstart und erledigen die Formulare mit Ihnen.</p>
+        </div>
+        <div><a class="btn btn--white" href="kontakt.html#anfrage">Kostenlos beraten lassen</a></div>
+      </div>
+      <div class="split__photo">
+        <img class="img-red" src="img/foerderung-beratung.jpg" alt="Ute Bosch füllt gemeinsam mit einem Teilnehmer den Antrag aus" width="1184" height="896" fetchpriority="high" style="object-position: 62% 50%">
+        <p class="photo-caption body-xs">Ute Bosch begleitet Sie durch den Antrag</p>
+      </div>
+    </section>
+    <div class="wrap">
+      <div class="facts" style="--n: 3" aria-label="Förderung auf einen Blick">
+        <div><span class="label">Kurs, Prüfung &amp; Fahrt</span><span class="heading-xl c-brand">Bezahlt</span></div>
+        <div><span class="label">Sachkunde §&nbsp;34a</span><span class="heading-xl">8 Wochen</span></div>
+        <div><span class="label">ALG / Bürgergeld</span><span class="heading-xl">Läuft weiter</span></div>
+      </div>
+    </div>
+
+    <!-- 2. WER MACHT WAS (138:2990) -->
+    <section class="section" id="teil">
+      <div class="wrap">
+      <div class="head">
+        <h2 class="head__title display-m"><span>Ihr Teil</span> <span class="hl-grey">ist klein</span></h2>
+        <p class="head__aside body-m">Zwei Dinge erledigen Sie selbst. Alles andere machen wir mit Ihnen.</p>
+      </div>
+      <div class="share">
+        <div class="share__box share__box--red">
+          <div class="share__head"><h3 class="label">Ihr Teil</h3><span class="display-xxl" aria-label="2 Aufgaben" data-count="2">2</span></div>
+          <div class="share__lists"><ul class="ticks heading-s is-value"><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Zum Gespräch beim Amt gehen</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Den Gutschein beantragen</li></ul></div>
+        </div>
+        <div class="share__box share__box--black">
+          <div class="share__head"><h3 class="label">Unser Teil</h3><span class="display-xxl" aria-label="6 Aufgaben" data-count="6">6</span></div>
+          <div class="share__lists">
+            <ul class="ticks heading-s is-value"><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Den passenden Kurs finden</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Kursinfo und Flyer schicken</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Angebot mit Maßnahme-Nummer</li></ul>
+            <ul class="ticks heading-s is-value"><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sie auf das Amt vorbereiten</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Alle Formulare bis zum Start</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Anmeldung zur IHK-Prüfung</li></ul>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- 3. BILDUNGSGUTSCHEIN KURZ ERKLÄRT (138:3039) -->
+    <section class="section" id="gutschein">
+      <div class="wrap">
+      <div class="head">
+        <h2 class="head__title display-m"><span>Der</span> <span class="hl-grey">Bildungs-<br>gutschein</span></h2>
+        <p class="head__aside body-m">Eine Zusage von Arbeitsagentur oder Jobcenter: „Wir bezahlen diese Weiterbildung.“</p>
+      </div>
+      <div class="voucher">
+        <div class="voucher__a"><p class="label">Was er zahlt</p><p class="display-m">Kurs</p><p class="body-s">Kursgebühr, Prüfung und Fahrtkosten.</p></div>
+        <div class="voucher__b"><img class="img-red" src="img/foerderung-gutschein.jpg" alt="" width="1184" height="896" loading="lazy" style="object-position: 100% 50%"><p class="label">Wo er gilt</p><p class="display-m">AZAV</p><p class="body-s">Bei zertifizierten Trägern wie Bosch Bildung, seit 1995 in Berlin.</p></div>
+        <div class="voucher__c"><p class="label">Ihr Geld</p><p class="display-m">Läuft</p><p class="body-s">Arbeitslosengeld oder Bürgergeld läuft während des Kurses weiter.</p></div>
+      </div>
+      </div>
+    </section>
+
+    <!-- 4. CHECKLISTE UNTERLAGEN (138:3057) -->
+    <section class="section section--subtle" id="unterlagen">
+      <div class="wrap">
+      <div class="check check--result-first">
+        <div class="check__head">
+          <h2 class="display-m"><span>Das bringen</span> <span class="hl-grey-strong">Sie mit</span></h2>
+          <p class="body-s">Haken Sie ab, was Sie schon haben. Fehlt etwas? Kommen Sie trotzdem, wir klären es zusammen.</p>
+        </div>
+        <ul class="check__list check__list--ink check__list--fill">
+          <li class="check__item">
+            <input type="checkbox" id="chk-0" data-check>
+            <label for="chk-0"><span class="check__box" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="check__text"><span class="check__big display-m">Ausweis</span><span class="body-m c-secondary">Personalausweis oder Pass, ggf. Aufenthaltstitel.</span></span></label>
+          </li>
+          <li class="check__item">
+            <input type="checkbox" id="chk-1" data-check>
+            <label for="chk-1"><span class="check__box" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="check__text"><span class="check__big display-m">Gutschein</span><span class="body-m c-secondary">Der Bildungsgutschein vom Amt, wenn schon vorhanden.</span></span></label>
+          </li>
+        </ul>
+        <div class="check__result" data-check-result aria-live="polite" data-ok-msg="Alles da!" data-ok-sub="Dann kann es losgehen. Rufen Sie uns an oder fragen Sie den Rückruf an.">
+          <p class="heading-l" data-check-msg>0 von 2 erfüllt</p>
+          <p class="body-s c-secondary" data-check-sub>Auch wenn noch nicht alles passt: Wir finden im Gespräch einen Weg.</p>
+          <a class="btn btn--black" href="kontakt.html#anfrage">Beratung anfragen</a>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- 5. DER WEG: 5 SCHRITTE (138:3082) -->
+    <section class="section" id="schritte">
+      <div class="wrap">
+      <div class="head">
+        <h2 class="head__title display-m"><span>5 Schritte</span> <span class="hl-grey">zum Kurs</span></h2>
+        <p class="head__aside body-m">Rot markiert: hier sind Sie dran.</p>
+      </div>
+      <ol class="route">
+          <li>
+            <div class="photo photo--duo">
+              <picture class="duo__olaf"><source srcset="img/schritt-1-olaf.webp" type="image/webp"><img src="img/schritt-1-olaf.jpg" alt="Olaf Bosch" width="560" height="560" loading="lazy"></picture>
+              <picture class="duo__ute"><source srcset="img/schritt-1-ute.webp" type="image/webp"><img src="img/schritt-1-ute.jpg" alt="Ute Bosch" width="560" height="560" loading="lazy"></picture>
+              <span class="route__n display-m">01</span>
+            </div>
+            <div class="route__body">
+              <p class="route__who label"><span class="sq" aria-hidden="true"></span>Mit uns</p>
+              <h3 class="heading-s">Erstgespräch</h3>
+              <p class="body-s">Anruf oder Besuch. Wir finden den passenden Kurs.</p>
+            </div>
+          </li>
+          <li>
+            <div class="photo"><img class="img-red" src="img/schritt-2-angebot.jpg" alt="" width="1184" height="896" loading="lazy" style="object-position: 35% 50%"><span class="route__n display-m">02</span></div>
+            <div class="route__body">
+              <p class="route__who label"><span class="sq" aria-hidden="true"></span>Mit uns</p>
+              <h3 class="heading-s">Infos und Angebot</h3>
+              <p class="body-s">Kursinfo, Flyer und Angebot mit Maßnahme-Nummer.</p>
+            </div>
+          </li>
+          <li class="is-you">
+            <div class="photo"><img class="img-red" src="img/schritt-3-amt.jpg" alt="" width="1184" height="896" loading="lazy" style="object-position: 75% 50%"><span class="route__n display-m">03</span></div>
+            <div class="route__body">
+              <p class="route__who label"><span class="sq sq--red" aria-hidden="true"></span>Ihr Teil</p>
+              <h3 class="heading-s">Gespräch beim Amt</h3>
+              <p class="body-s">Termin bei Arbeitsagentur oder Jobcenter. Wir bereiten Sie vor.</p>
+            </div>
+          </li>
+          <li class="is-you">
+            <div class="photo"><img class="img-red" src="img/schritt-4-gutschein.jpg" alt="" width="1184" height="896" loading="lazy" style="object-position: 72% 50%"><span class="route__n display-m">04</span></div>
+            <div class="route__body">
+              <p class="route__who label"><span class="sq sq--red" aria-hidden="true"></span>Ihr Teil</p>
+              <h3 class="heading-s">Bildungs-<br>gutschein</h3>
+              <p class="body-s">Beantragen, mit Fahrtkosten.</p>
+            </div>
+          </li>
+          <li>
+            <div class="photo"><img class="img-red" src="img/schritt-5-kursstart.jpg" alt="" width="1184" height="896" loading="lazy" style="object-position: 20% 50%"><span class="route__n display-m">05</span></div>
+            <div class="route__body">
+              <p class="route__who label"><span class="sq" aria-hidden="true"></span>Mit uns</p>
+              <h3 class="heading-s">Kursstart</h3>
+              <p class="body-s">Unterlagen abgeben. Die Formulare erledigen wir.</p>
+            </div>
+          </li>
+      </ol>
+      <div><a class="text-link" href="leitfaden.html">Schritt für Schritt: zum Leitfaden <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div>
+      </div>
+    </section>
+
+    <!-- 6. FRAGEN (138:3136) -->
+    <section class="section" id="fragen" style="padding-top: 0">
+      <div class="wrap">
+      <div class="head">
+        <h2 class="head__title display-m"><span>Es klappt</span> <span class="hl-grey">nicht sofort?</span></h2>
+        <div class="head__aside head__aside--photo">
+          <figure class="photo"><img class="img-red" src="img/foerderung-anruf.jpg" alt="Olaf Bosch berät am Telefon" width="1184" height="896" loading="lazy" style="object-position: 30% 50%"></figure>
+          <p class="body-m">Für fast jedes Problem gibt es einen Weg. Rufen Sie an: <a href="tel:+493061128919">030 611 289 19</a></p>
+        </div>
+      </div>
+      <div class="faq">
+        <details><summary><span class="heading-s">Sie bekommen keinen Gutschein?</span><span class="faq__toggle" aria-hidden="true"></span></summary><div class="faq__a body-m"><p><b>Lösung</b>Sie können den Kurs auch selbst bezahlen. Den Preis nennen wir Ihnen gern.</p></div></details>
+        <details><summary><span class="heading-s">Nicht arbeitslos gemeldet?</span><span class="faq__toggle" aria-hidden="true"></span></summary><div class="faq__a body-m"><p><b>Lösung</b>Auch Beschäftigte können manchmal gefördert werden. Wir prüfen das mit Ihnen.</p></div></details>
+        <details><summary><span class="heading-s">Antrag abgelehnt?</span><span class="faq__toggle" aria-hidden="true"></span></summary><div class="faq__a body-m"><p><b>Lösung</b>Sprechen Sie mit uns. Oft hilft eine bessere Begründung beim zweiten Gespräch.</p></div></details>
+        <details><summary><span class="heading-s">Deutsch noch nicht B1?</span><span class="faq__toggle" aria-hidden="true"></span></summary><div class="faq__a body-m"><p><b>Lösung</b>Erst Aktiv S – Deutsch für den Beruf, dann die Sachkunde. Auch das ist förderfähig.</p></div></details>
+      </div>
+      <div><a class="text-link" href="fragen.html">Alle Fragen &amp; Antworten <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div class="footer__about body-m">
+          <a href="index.html"><img src="img/logo-bosch-bildung-weiss.png" alt="Bosch Bildung Beratung – zur Startseite" width="545" height="392" loading="lazy"></a>
+          <p>Weiterbildung für die Sicherheitsbranche. AZAV-zertifizierter Träger, Förderung mit Bildungsgutschein.</p>
+        </div>
+        <div class="footer__col">
+          <h2 class="label">Kurse</h2>
+          <ul class="body-m">
+            <li><a href="sachkunde.html">Sachkunde § 34a</a></li>
+            <li><a href="kontakt.html?kurs=erste-hilfe#anfrage">Erste Hilfe</a></li>
+            <li><a href="kontakt.html?kurs=brandschutz#anfrage">Brandschutz</a></li>
+            <li><a href="kontakt.html?kurs=aktiv-s#anfrage">Aktiv S – Deutsch</a></li>
+            <li><a href="kontakt.html?kurs=coaching#anfrage">Einzelcoaching</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h2 class="label">Infos</h2>
+          <ul class="body-m">
+            <li><a href="sachkunde.html">Sachkunde § 34a</a></li>
+            <li><a href="ablauf-foerderung.html">Ablauf &amp; Förderung</a></li>
+            <li><a href="leitfaden.html">Leitfaden zum Gutschein</a></li>
+            <li><a href="fragen.html">Fragen &amp; Antworten</a></li>
+            <li><a href="ueber-uns.html">Über uns</a></li>
+            <li><a href="kontakt.html">Kontakt &amp; Anfrage</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h2 class="label">Kontakt</h2>
+          <ul class="footer__contact body-m">
+            <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span>Glasower Str. 44<br>12051 Berlin</span></li>
+            <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg><a href="mailto:olafbosch@boschbildung.de">olafbosch@boschbildung.de</a></li>
+            <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg><span><a href="tel:+493061128919">030 611 289 19</a><br>Mo–Fr 8:00–13:00</span></li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <p class="footer__big" aria-hidden="true">Bosch Bildung</p>
+        <div class="footer__bottom body-m">
+          <span>© 2026 Bosch Bildungs- und Beratungsgesellschaft mbH, Glasower Str. 44, 12051 Berlin</span>
+          <nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="#">Datenschutz</a></nav>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Aktionsleiste (mobil): erscheint beim Hochscrollen, siehe js/main.js -->
+  <nav class="mobile-bar" aria-label="Schnellkontakt">
+    <a class="btn btn--red" href="kontakt.html#anfrage">Anfragen</a>
+    <a class="mobile-bar__action" href="mailto:olafbosch@boschbildung.de" data-mail><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>E-Mail</a>
+    <a class="mobile-bar__action" href="tel:+493061128919" data-call-action><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg><span data-call-label>Anrufen</span></a>
+    <a class="mobile-bar__action" href="https://wa.me/493061128919?text=Hallo%20Bosch%20Bildung%2C%20ich%20habe%20eine%20Frage." data-wa><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>WhatsApp</a>
+  </nav>
+
+  <script src="js/main.js"></script>
+  <script src="js/check.js"></script>
 </body>
 </html>
