@@ -213,14 +213,15 @@ button { cursor: pointer; }
 .hero__photo img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); }
 /* Desktop: Foto nach rechts geschoben, damit der Titel nicht über dem Dozenten liegt; linke Kante weich ausgeblendet */
 @media (min-width: 960px) {
-  .hero__photo img { translate: 15% 0; -webkit-mask-image: linear-gradient(to right, transparent, #000 30%); mask-image: linear-gradient(to right, transparent, #000 30%); }
+  /* Foto über die volle Breite (oben links nicht mehr schwarz), etwas größer, Dozent bleibt rechts */
+  .hero__photo img { position: absolute; top: 0; left: 0; width: 125%; max-width: none; object-position: 0 25% !important; }
 }
 /* Overlay über dem Foto – Stärke an einer Stelle (hier) einstellen:
    --hero-shade  gleichmäßige Abdunklung über dem ganzen Foto
    --hero-tint   Deckkraft des Verlaufs hell → dunkel (Figma)
    --hero-scrim  Abdunklung nur hinter dem Text (links + unten), hält Weiß ≥ 4,5:1
    Standard = mittelgrau (halbe Deckkraft von vorher: .45 / .8), .hero--light = hellgrau. */
-.hero { --hero-shade: .22; --hero-tint: .4; --hero-scrim: .78; }
+.hero { --hero-shade: .06; --hero-tint: .22; --hero-scrim: .62; } /* heller: Foto kommt durch, Weiß bleibt ≥ 4,5:1 */
 .hero--light { --hero-shade: 0; --hero-tint: .12; }
 .hero__photo::after { content: ""; position: absolute; inset: 0;
   background:
@@ -229,10 +230,13 @@ button { cursor: pointer; }
     linear-gradient(rgba(12,12,12,var(--hero-shade)), rgba(12,12,12,var(--hero-shade))),
     linear-gradient(var(--hero-angle), rgba(235,236,231,var(--hero-tint)) 12.754%, rgba(18,18,16,var(--hero-tint)) 50.841%); }
 /* Mobil steht der Text über die ganze Breite: Scrim oben (Titel) und unten (Text, Button) statt links */
+/* Mobil: Foto oben (Dozent und Laptop gut sichtbar), läuft nach unten ins Dunkle aus.
+   Der ganze Text steht unten über dem dunklen Teil, nicht über Gesichtern */
 @media (max-width: 959px) {
+  .hero__photo { bottom: auto; height: 62%; }
+  .hero__photo img { -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 96%); mask-image: linear-gradient(to bottom, #000 62%, transparent 96%); }
   .hero__photo::after { background:
-    linear-gradient(to bottom, rgba(12,12,12,var(--hero-scrim)) 0%, rgba(12,12,12,calc(var(--hero-scrim) * .75)) 40%, rgba(12,12,12,0) 58%),
-    linear-gradient(to top, rgba(12,12,12,var(--hero-scrim)) 0%, rgba(12,12,12,calc(var(--hero-scrim) * .6)) 30%, rgba(12,12,12,0) 50%),
+    linear-gradient(to bottom, transparent 30%, rgba(12,12,12,.55) 52%, rgba(12,12,12,.85) 70%, var(--color-background-inverse-strong) 96%), /* dunkelt früh ab: der rote Titel steht auf Dunkel; endet genau in der Hero-Farbe, keine Kante */
     linear-gradient(rgba(12,12,12,var(--hero-shade)), rgba(12,12,12,var(--hero-shade))),
     linear-gradient(var(--hero-angle), rgba(235,236,231,var(--hero-tint)) 12.754%, rgba(18,18,16,var(--hero-tint)) 50.841%); }
 }
@@ -248,9 +252,20 @@ button { cursor: pointer; }
 .hero__title > span { display: block; } /* rot oben, weiß unten */
 .hero__bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-xl); }
 .hero__lead { max-width: 519px; color: rgba(255,255,255,.85); }
+@media (min-width: 960px) {
+  /* Helles Foto. Oben links (Titel) leicht aufgehellt, damit Rot und Schwarz sicher lesbar sind;
+     unten ein dunkler Streifen über die ganze Breite: Einleitung (weiß) und roter Button heben sich ab */
+  .hero__photo::after { background:
+    linear-gradient(to top, rgba(12,12,12,.92) 0%, rgba(12,12,12,.75) 16%, rgba(12,12,12,0) 36%),
+    radial-gradient(ellipse 58% 46% at 0% 100%, rgba(12,12,12,.6) 0%, rgba(12,12,12,0) 100%),
+    radial-gradient(ellipse 80% 75% at 0% 0%, rgba(255,255,255,.5) 0%, rgba(255,255,255,.35) 55%, rgba(255,255,255,0) 100%); }
+  /* Titel weiter oben, über den Köpfen; auf hellem Grund: Rot + Schwarz statt Weiß (AA) */
+  .hero__inner { padding-top: var(--space-4xl); }
+  .hero__title > span:not(.hl-red), .hero .kicker { color: var(--color-foreground-primary); }
+}
 @media (max-width: 959px) {
   .hero { --hero-angle: -82.95deg; }
-  .hero__inner { min-height: 520px; height: calc(100svh - var(--size-header-height) - 1px); justify-content: space-between; gap: 0; padding-block: max(var(--space-5xl), calc(var(--hero-cut-h) + var(--hero-cut-gap))) var(--space-2xl); } /* mobil: ganze Bildschirmhöhe unter dem Header (Kontaktleiste ist mobil ausgeblendet) */
+  .hero__inner { min-height: 520px; height: calc(100svh - var(--size-header-height) - 1px); justify-content: flex-end; gap: var(--space-xl); padding-block: max(var(--space-5xl), calc(var(--hero-cut-h) + var(--hero-cut-gap))) var(--space-2xl); } /* mobil: ganze Bildschirmhöhe unter dem Header (Kontaktleiste ist mobil ausgeblendet) */
   .hero__bottom { flex-direction: column; align-items: stretch; gap: var(--space-xl); }
   .hero__lead { max-width: none; }
   .hero__title { max-width: 290px; } /* Zeilenfall wie Figma (Inter Tight läuft schmaler als Inter) */
@@ -407,7 +422,7 @@ button { cursor: pointer; }
    Abstand unten = Unterlänge vom „g“, damit nichts über die Linie ragt. */
 .footer__big { font-size: var(--fs-display-wordmark); line-height: .9; letter-spacing: -.05em; font-weight: 600; text-align: center; white-space: nowrap;
   padding-bottom: .2em; color: transparent;
-  background: linear-gradient(to top, transparent 0%, var(--footer-wordmark) 80%); -webkit-background-clip: text; background-clip: text; }
+  background: linear-gradient(to top, transparent 12%, var(--footer-wordmark) 92%); -webkit-background-clip: text; background-clip: text; }
 .footer__bottom { display: flex; justify-content: space-between; gap: var(--space-l); padding-top: var(--space-l); border-top: 1px solid var(--footer-line); color: var(--footer-fg); }
 .footer__bottom nav { display: flex; gap: var(--space-l); font-weight: 500; }
 .footer__bottom nav a { text-decoration: underline; }
@@ -513,7 +528,7 @@ button { cursor: pointer; }
 /* Band: Zahl | Satz in Überschriftgröße mit Trennlinie | Button rechts – füllt die Breite */
 .tiles > .tile--stat { padding-block: var(--space-l); }
 .tiles > .tile--stat .display-l { flex: none; line-height: 1; }
-.tile__stat-text { font-size: var(--fs-heading-m); font-weight: 500; line-height: 1.25; padding-left: var(--space-xl); border-left: 1px solid var(--color-on-color-brand-ghost); }
+.tile__stat-text { font-size: var(--fs-heading-m); font-weight: 500; line-height: 1.25; padding-left: var(--space-xl); border-left: 2px solid var(--color-border-on-brand); }
 .tile__stat-cta { margin-left: auto; flex: none; }
 .tile__cap .heading-m { white-space: normal; }
 .tile--ohne-foto { background: var(--color-background-inverse); }
@@ -1210,3 +1225,11 @@ body { overflow-x: clip; }
   .mobile-bar__action { font-size: var(--fs-body-2xs); }
 }
 @media (max-width: 299px) { .mobile-bar { padding-inline: var(--space-s); } }
+/* Tablet (600–959): Mobil-Aufbau, aber die Breite nutzen – Titel je eine Zeile, Text links, Button rechts */
+@media (min-width: 600px) and (max-width: 959px) {
+  .hero__title { max-width: none; }
+  .hero .kicker br { display: none; }
+  .hero__bottom { flex-direction: row; align-items: flex-end; gap: var(--space-xl); }
+  .hero__lead { max-width: 440px; }
+  .hero__bottom .btn { flex: none; }
+}
