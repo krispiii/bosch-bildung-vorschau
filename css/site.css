@@ -374,6 +374,7 @@ button { cursor: pointer; }
 .reasons li { display: flex; gap: var(--space-m); padding-block: var(--space-l); border-bottom: 1px solid rgba(255,255,255,.25); }
 .reasons .display-s { width: 200px; flex: none; text-transform: uppercase; white-space: nowrap; }
 .reasons p { color: rgba(255,255,255,.75); }
+@media (min-width: 960px) { .reasons { border-top-width: 2px; } .reasons li { border-bottom-width: 2px; } } /* Desktop: Trennlinien gut sichtbar (wie im 90-%-Band) */
 @media (max-width: 959px) {
   .why { flex-direction: column; align-items: stretch; gap: var(--space-2xl); }
   .team, .reasons { width: 100%; }
