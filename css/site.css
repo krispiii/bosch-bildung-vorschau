@@ -122,6 +122,7 @@ button { cursor: pointer; }
 
 .header { position: sticky; top: var(--size-topbar-height); z-index: 50; background: var(--color-background-page); border-bottom: 1px solid var(--color-border-default); }
 .header__inner { height: var(--size-header-height); display: flex; align-items: center; justify-content: space-between; gap: var(--space-l); }
+.logo { flex: none; } /* Logo wird nie gestaucht */
 .logo img { height: 60px; width: auto; }
 /* Hinweis neben dem Logo → Kursübersicht. Gleiche Sprache wie die Kicker (rotes Quadrat + Label),
    durch eine feine Linie vom Logo getrennt; leiser als die Navigation */
@@ -145,6 +146,7 @@ button { cursor: pointer; }
   .kurse-hint { padding-left: var(--space-m); min-height: 44px; }
   .kurse-hint__long { display: none; }
   .kurse-hint__short { display: inline; }
+  .kurse-hint .i { display: none; } /* mobil ohne Pfeil: nur „Kurse“ */
   .mobile-menu.is-open { display: block; position: absolute; inset: 100% 0 auto; height: calc(100dvh - var(--size-header-height)); overflow: auto; background: var(--color-background-page); border-top: 1px solid var(--color-border-default); padding-block: var(--space-l) calc(var(--space-l) + env(safe-area-inset-bottom)); }
   /* Seiten oben, Buttons und Kontakt unten am Bildschirmrand */
   .mobile-menu.is-open > .wrap { min-height: 100%; display: flex; flex-direction: column; }
@@ -234,10 +236,13 @@ button { cursor: pointer; }
     linear-gradient(rgba(12,12,12,var(--hero-shade)), rgba(12,12,12,var(--hero-shade))),
     linear-gradient(var(--hero-angle), rgba(235,236,231,var(--hero-tint)) 12.754%, rgba(18,18,16,var(--hero-tint)) 50.841%); }
 }
+/* Rotes Quadrat oben rechts. Größe als Variable, damit der Text immer darunter beginnt (Abstand --hero-cut-gap) */
+.hero { --hero-cut-w: clamp(3.3125rem, 0.6906rem + 11.0377vw, 10.625rem);   /* 53 → 170 */
+        --hero-cut-h: clamp(3.875rem, 0.6712rem + 13.4906vw, 12.8125rem);  /* 62 → 205 */
+        --hero-cut-gap: var(--space-l); }
 .hero__cut { position: absolute; top: 0; right: 0; z-index: -1; background: var(--color-background-brand);
-  width: clamp(3.3125rem, 0.6906rem + 11.0377vw, 10.625rem);   /* 53 → 170 */
-  height: clamp(3.875rem, 0.6712rem + 13.4906vw, 12.8125rem); } /* 62 → 205 */
-.hero__inner { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-3xl); height: var(--hero-screen); min-height: 600px; padding-block: var(--space-4xl) var(--space-3xl); }
+  width: var(--hero-cut-w); height: var(--hero-cut-h); }
+.hero__inner { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-3xl); height: var(--hero-screen); min-height: 600px; padding-block: max(var(--space-4xl), calc(var(--hero-cut-h) + var(--hero-cut-gap))) var(--space-3xl); }
 .hero__text { display: flex; flex-direction: column; gap: var(--space-m); }
 .hero__title { max-width: 964px; }
 .hero__title > span { display: block; } /* rot oben, weiß unten */
@@ -245,7 +250,7 @@ button { cursor: pointer; }
 .hero__lead { max-width: 519px; color: rgba(255,255,255,.85); }
 @media (max-width: 959px) {
   .hero { --hero-angle: -82.95deg; }
-  .hero__inner { min-height: 520px; height: calc(100svh - var(--size-header-height) - 1px); justify-content: space-between; gap: 0; padding-block: var(--space-5xl) var(--space-2xl); } /* mobil: ganze Bildschirmhöhe unter dem Header (Kontaktleiste ist mobil ausgeblendet) */
+  .hero__inner { min-height: 520px; height: calc(100svh - var(--size-header-height) - 1px); justify-content: space-between; gap: 0; padding-block: max(var(--space-5xl), calc(var(--hero-cut-h) + var(--hero-cut-gap))) var(--space-2xl); } /* mobil: ganze Bildschirmhöhe unter dem Header (Kontaktleiste ist mobil ausgeblendet) */
   .hero__bottom { flex-direction: column; align-items: stretch; gap: var(--space-xl); }
   .hero__lead { max-width: none; }
   .hero__title { max-width: 290px; } /* Zeilenfall wie Figma (Inter Tight läuft schmaler als Inter) */
@@ -316,7 +321,9 @@ button { cursor: pointer; }
 @media (max-width: 959px) {
   .price { flex-direction: column; }
   .price__main { width: 100%; padding: var(--space-3xl) var(--space-page) var(--space-l); }
-  .price__row { gap: var(--space-l); }
+  .price__row { gap: var(--space-m); align-items: center; }
+  .price__big { font-size: var(--fs-display-xl); } /* kleinere „0“, damit „Bildungsgutschein“ daneben passt */
+  .price__lead { flex: 1; min-width: 0; }
   .price__photo { height: 320px; flex: none; }
 }
 
@@ -407,8 +414,8 @@ button { cursor: pointer; }
 @media (max-width: 959px) {
   .footer { padding-bottom: calc(var(--space-xl) + 72px); }
   .footer__grid { flex-direction: column; gap: var(--space-2xl); }
-  .footer__about { width: auto; flex-direction: row; align-items: flex-start; }
-  .footer__about img { width: 72px; flex: none; }
+  .footer__about { width: auto; }
+  .footer__about img { width: 112px; } /* Logo über dem Text, gut lesbar (nebeneinander wurde es gestaucht) */
   .footer__col { width: auto; }
   .footer__big { white-space: normal; }
   .footer__bottom { flex-direction: column; }
@@ -420,7 +427,7 @@ button { cursor: pointer; }
 @media (max-width: 959px) {
   .mobile-bar { display: flex; align-items: center; gap: var(--space-xs); position: fixed; inset: auto 0 0; z-index: 40; height: 72px; padding: var(--space-xs) var(--space-page) calc(var(--space-xs) + env(safe-area-inset-bottom)); background: var(--color-background-page); border-top: 1px solid var(--color-border-default); }
   .mobile-bar .btn { height: 56px; padding-inline: var(--space-s); }
-  .mobile-bar__action { flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--space-2xs); font-size: var(--fs-body-xs); text-decoration: none; }
+  .mobile-bar__action { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: var(--space-2xs); font-size: var(--fs-body-xs); white-space: nowrap; text-decoration: none; } /* Beschriftung nie zweizeilig */
   /* Mit JS: beim Runterscrollen weg, beim Hochscrollen da. Ohne JS bleibt die Leiste sichtbar. */
   .mobile-bar.is-auto { transition: transform .25s ease, visibility .25s; }
   .mobile-bar.is-auto:not(.is-visible):not(:focus-within) { transform: translateY(100%); visibility: hidden; }
@@ -462,7 +469,7 @@ button { cursor: pointer; }
 
 /* Fakten-Leiste */
 .facts { display: grid; grid-template-columns: repeat(var(--n, 4), 1fr); border-inline: 1px solid var(--color-border-default); }
-.facts > div { min-height: 160px; padding: var(--space-xl) var(--space-l); display: flex; flex-direction: column; justify-content: flex-end; gap: var(--space-2xs); border-right: 1px solid var(--color-border-default); text-transform: uppercase; }
+.facts > div { min-width: 0; min-height: 160px; padding: var(--space-xl) var(--space-l); display: flex; flex-direction: column; justify-content: flex-end; gap: var(--space-2xs); border-right: 1px solid var(--color-border-default); text-transform: uppercase; }
 .facts > div:last-child { border-right: 0; }
 .facts .label { color: var(--color-foreground-secondary); }
 .facts .heading-xl, .facts .heading-l { overflow-wrap: anywhere; }
@@ -484,7 +491,7 @@ button { cursor: pointer; }
 .termine__main .heading-l.is-offen { color: var(--color-foreground-primary); }
 .termine__main .body-s { color: var(--color-foreground-secondary); }
 @media (max-width: 959px) {
-  .facts { grid-template-columns: 1fr 1fr; border-inline: 0; margin-top: var(--space-l); }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); border-inline: 0; margin-top: var(--space-l); }
   .facts > div { min-height: 0; padding: var(--space-m); border-top: 1px solid var(--color-border-default); border-right: 0; }
   .facts > div:nth-child(odd) { border-right: 1px solid var(--color-border-default); }
   .facts > div:last-child:nth-child(odd) { grid-column: 1 / -1; border-right: 0; }
@@ -503,17 +510,30 @@ button { cursor: pointer; }
 /* 4 Berufe in einer Reihe, die 90-%-Kachel als Band darunter */
 .tiles > .tile--stat { grid-column: 1 / -1; height: auto; flex-direction: row; align-items: center; justify-content: flex-start; gap: var(--space-xl); padding: var(--space-xl) var(--space-2xl); }
 .tiles > .tile--stat p { max-width: 440px; }
+/* Band: Zahl | Satz in Überschriftgröße mit Trennlinie | Button rechts – füllt die Breite */
+.tiles > .tile--stat { padding-block: var(--space-l); }
+.tiles > .tile--stat .display-l { flex: none; line-height: 1; }
+.tile__stat-text { font-size: var(--fs-heading-m); font-weight: 500; line-height: 1.25; padding-left: var(--space-xl); border-left: 1px solid var(--color-on-color-brand-ghost); }
+.tile__stat-cta { margin-left: auto; flex: none; }
 .tile__cap .heading-m { white-space: normal; }
 .tile--ohne-foto { background: var(--color-background-inverse); }
 .tile__todo { position: absolute; top: var(--space-l); left: var(--space-l); background: var(--color-background-page); }
 @media (min-width: 960px) and (max-width: 1279px) { .tile { height: 480px; } .tile__cap { padding: var(--space-s); } .tile__cap .heading-m { font-size: var(--fs-heading-s); padding: var(--space-xs) var(--space-s); } .tile__cap p { padding-inline: var(--space-s); } }
+/* Mobil: 2 × 2 statt Karussell. Foto oben (Gesichter frei), darunter ein schwarzes Feld, das weich ins Foto
+   übergeht: der Titel steht im Verlauf noch auf dem Foto, der Text im Schwarz darunter */
 @media (max-width: 959px) {
-  .tiles-wrap { padding-inline: 0; }
-  .tiles { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-inline: var(--space-page); scroll-padding-inline: var(--space-page); scrollbar-width: none; }
-  .tiles::-webkit-scrollbar { display: none; }
-  .tile { flex: 0 0 280px; height: 380px; scroll-snap-align: start; }
-  .tiles > .tile--stat { height: 380px; flex-direction: column; align-items: stretch; justify-content: space-between; padding: var(--space-xl); }
-  .tile__cap { padding: var(--space-m); }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-s); }
+  .tile { height: auto; display: flex; flex-direction: column; background: var(--color-background-inverse); }
+  .tile > img { aspect-ratio: 4 / 5; height: auto; display: block; }
+  .tile__cap { position: relative; flex: 1; margin-top: -64px; padding: 34px var(--space-s) var(--space-m); gap: var(--space-2xs);
+    background: linear-gradient(to bottom, rgba(12,12,12,0) 0, rgba(12,12,12,.7) 28px, var(--color-background-inverse) 64px); }
+  .tile__cap .heading-m { background: none; padding: 0; color: var(--color-on-color-inverse); font-size: var(--fs-heading-s); }
+  .tile__cap p { background: none; color: var(--color-on-color-inverse-secondary); padding: 0; }
+  .tiles > .tile--stat { gap: var(--space-m); padding: var(--space-l); background: var(--color-background-brand); }
+  .tiles > .tile--stat .display-l { font-size: var(--fs-display-m); flex: none; }
+  .tiles > .tile--stat { flex-wrap: wrap; }
+  .tile__stat-text { font-size: var(--fs-heading-s); flex: 1 1 12rem; padding-left: 0; border-left: 0; }
+  .tile__stat-cta { margin-left: 0; flex: 1 1 100%; }
 }
 
 /* ---------- 17. Sachkunde: Prüfung -------------------------------------- */
@@ -983,10 +1003,10 @@ img.img-red { filter: none !important; }
 .member__facts { margin: var(--space-s) 0 0; border-top: 1px solid var(--color-border-default); font-size: var(--fs-body-xs); }
 .member__facts > div { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-s); padding-block: var(--space-xs); border-bottom: 1px solid var(--color-border-default); }
 .member__facts dt { color: var(--color-foreground-secondary); }
-.member__facts dd { margin: 0; text-align: right; font-weight: 500; }
+.member__facts dd { min-width: 0; margin: 0; text-align: right; font-weight: 500; }
 .member__quote { margin-top: var(--space-xs); font-size: var(--fs-body-xs); font-style: italic; color: var(--color-foreground-secondary); }
 /* Noch fehlende Angaben: kleiner Chip, Frage im Tooltip */
-.todo { display: inline-block; padding: 0 var(--space-xs); border: 1px dashed var(--color-border-dotted); color: var(--gray-700); font-style: normal; font-weight: 500; font-size: var(--fs-body-xs); line-height: 1.6; cursor: help; }
+.todo { display: inline-block; padding: 0 var(--space-xs); border: 1px dashed var(--color-border-dotted); color: var(--gray-700); font-style: normal; font-weight: 500; font-size: var(--fs-body-xs); line-height: 1.6; cursor: help;  max-width: 100%; white-space: normal;}
 
 /* Dozenten */
 .crew { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-s); }
@@ -1167,3 +1187,26 @@ img.img-red { filter: none !important; }
 .legal__text h3 { margin-top: var(--space-s); }
 .legal__text ul { list-style: disc; padding-left: 1.25em; color: var(--color-foreground-secondary); display: flex; flex-direction: column; gap: var(--space-2xs); }
 .legal__text a { overflow-wrap: anywhere; }
+
+/* ---------- Schmale Bildschirme (bis 400px, getestet ab 280px) ---------------------------------
+   Lange Wörter (z. B. „Bildungsgutschein“) in Überschriften dürfen getrennt werden.
+   Sicherheitsnetz: die Seite scrollt nie seitlich (clip statt hidden, damit der Sticky-Header bleibt). */
+body { overflow-x: clip; }
+@media (max-width: 400px) {
+  h1, h2, h3, .display-xl, .display-l, .display-m, .heading-xl, .heading-l { overflow-wrap: break-word; hyphens: auto; }
+}
+@media (max-width: 359px) {
+  .track li { width: 23px; height: 23px; } /* Quiz-Fortschritt 1–5 passt neben „Selbsttest“ */
+  .quiz__aside { padding-inline: var(--space-s); }
+  /* Personenkarten: Foto oben, Text darunter (nebeneinander bleibt zu wenig Platz für Rolle und Werte) */
+  .member { grid-template-columns: minmax(0, 1fr); }
+  .member__photo { aspect-ratio: 4 / 3; }
+  .member__body { padding: var(--space-m); }
+}
+@media (max-width: 359px) {
+  /* Aktionsleiste: schmalerer Button und kleinere Beschriftung, damit „E-Mail“, „Rückruf“, „WhatsApp“ einzeilig bleiben */
+  .mobile-bar { gap: var(--space-2xs); }
+  .mobile-bar .btn { padding-inline: var(--space-xs); font-size: var(--fs-body-xs); letter-spacing: .02em; }
+  .mobile-bar__action { font-size: var(--fs-body-2xs); }
+}
+@media (max-width: 299px) { .mobile-bar { padding-inline: var(--space-s); } }

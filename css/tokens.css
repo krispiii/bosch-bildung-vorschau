@@ -96,6 +96,7 @@
   --space-192: 12rem;
 
   /* --- Schriftgröße (px) ------------------------------------------------- */
+  --font-size-12:  0.75rem;
   --font-size-13:  0.8125rem;
   --font-size-14:  0.875rem;
   --font-size-15:  0.9375rem;
@@ -208,6 +209,7 @@
   --fs-body-m:           clamp(var(--font-size-16), 0.9776rem + 0.0943vw, var(--font-size-17));
   --fs-body-s:           var(--font-size-15);
   --fs-body-xs:          var(--font-size-13);
+  --fs-body-2xs:         var(--font-size-12); /* nur sehr schmale Bildschirme (< 360px), z. B. Aktionsleiste */
   --fs-body-label:       var(--font-size-14);
   --fs-body-button:      var(--font-size-15);
 
