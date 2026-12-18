@@ -150,6 +150,7 @@
   --color-on-color-inverse-ghost:     var(--white-a8);
   --color-on-color-brand:             var(--white);
   --color-on-color-brand-secondary:   var(--white-a90); /* .82 ergibt nur 4,3:1, .90 ergibt 5:1 (WCAG AA) */
+  --color-on-color-brand-ghost:       var(--white-a18); /* dekorativ: Footer-Wortmarke auf Rot, oberes Ende des Verlaufs (unten: transparent) */
 
   /* Icon */
   --color-icon-primary:   var(--black-900);

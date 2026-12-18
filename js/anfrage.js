@@ -8,7 +8,7 @@
   "use strict";
 
   var COURSES = {
-    "sachkunde": "Sachkunde § 34a GewO", "umschulung": "Umschulung Servicekraft für Schutz und Sicherheit", "erste-hilfe": "Erste Hilfe", "brandschutz": "Brandschutzhelfer",
+    "sachkunde": "Sachkunde § 34a GewO", "erste-hilfe": "Erste Hilfe", "brandschutz": "Brandschutzhelfer",
     "aktiv-s": "Aktiv S – Deutsch für den Beruf", "coaching": "Einzelcoaching",
     "waffensachkunde": "Waffensachkunde", "unsicher": ""
   };
